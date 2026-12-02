@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="交互查看金相图块跨显微镜分类、细胞核跨批次分割与逐核人工标注对照。">
+  <link rel="icon" href="data:,">
+  <title>MicroShift · 科学图像成果展示</title>
+  <link rel="stylesheet" href="./web/highlights.css">
+  <link rel="stylesheet" href="./public.css">
+  <noscript><style>.hl-tabs { display: none; }</style></noscript>
+  <script type="module" src="./web/highlights.js"></script>
+</head>
+<body>
+<main class="hl public-showcase" id="hl">
+  <header class="hl-bar-top">
+    <div class="hl-brand"><h1 id="microshift-demo">MicroShift</h1><span>静态演示版</span></div>
+    <nav class="hl-tabs" role="tablist" aria-label="成果章节">
+      <span class="hl-tabs-thumb" aria-hidden="true"></span>
+      <button type="button" role="tab" aria-selected="true" aria-controls="hl-mat" id="hl-tab-mat">材料</button>
+      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="hl-bio" id="hl-tab-bio">生物</button>
+      <button type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="hl-ol" id="hl-tab-ol">逐核核对</button>
+    </nav>
+    <a class="public-source-link" href="#sources">数据与署名</a>
+  </header>
+  <p class="public-intro">MicroShift 是面向材料与生物研究的显微图像分析工作台。更换显微镜或样本批次后，研究者可以用少量标注比较新旧方法，并保存验证过的版本。</p>
+  <noscript><p class="public-intro">生物实验中，团队提出的 Li 阈值与背景扣除将 5 张独立图像的合并 F1 从 0.7981 提升到 0.9002。另一项逐核实验调整高斯平滑，留出图像 F1 从 0.9315 提升到 0.9363。启用 JavaScript 可切换样图和查看轮廓。</p></noscript>
+  <div class="hl-viewport"><div class="hl-track">
+    <section class="hl-ch is-current" aria-hidden="false" id="hl-mat" role="tabpanel" aria-labelledby="hl-tab-mat">
+      <div class="hl-story">
+        <h2 class="hl-h"><span><i>换一台显微镜，</i></span><span><i>模型还认得出组织吗？</i></span></h2>
+        <p class="hl-lead">从 Olympus LEXT 50× 到 Leica 50×，每次适配使用 20 个新标注位点。</p>
+        <p class="hl-metric">样品等权准确率</p>
+        <div class="hl-number" aria-label="0.576 提升到 0.775，加 19.9 个百分点">
+          <span class="hl-from">0.576</span><svg class="hl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+          <span class="hl-to" data-from="0.576" data-to="0.775" data-dec="3">0.775</span>
+          <span class="hl-delta">+19.9 pp</span>
+        </div>
+        <p class="hl-bound">0.576 是 ResNet-18 直接迁移的基线。换用 DINOv2 后，直接迁移为 0.668，结合历史数据与新标注适配后为 0.775。15 个样品内部交叉评价，5 折 × 10 个随机种子，另留的 5 个测试样品未参与。</p>
+      </div>
+      <div class="hl-visual">
+        <div class="hl-stage-wrap fx-wrap">
+          <div class="fx-stage" role="img" aria-label="从原模型判错到适配后判对的 12 个真实金相图块">
+            <div class="fx-grid" aria-hidden="true">
+                <i style="--x:0;--y:0;--q:0;--r:1.000"></i>
+                <i style="--x:1;--y:0;--q:1;--r:0.620"></i>
+                <i style="--x:2;--y:0;--q:2;--r:0.620"></i>
+                <i style="--x:3;--y:0;--q:3;--r:1.000"></i>
+                <i style="--x:0;--y:1;--q:4;--r:0.832"></i>
+                <i style="--x:1;--y:1;--q:5;--r:0.277"></i>
+                <i style="--x:2;--y:1;--q:6;--r:0.277"></i>
+                <i style="--x:3;--y:1;--q:7;--r:0.832"></i>
+                <i style="--x:0;--y:2;--q:8;--r:1.000"></i>
+                <i style="--x:1;--y:2;--q:9;--r:0.620"></i>
+                <i style="--x:2;--y:2;--q:10;--r:0.620"></i>
+                <i style="--x:3;--y:2;--q:11;--r:1.000"></i>
+            </div><span class="fx-sweep" aria-hidden="true"></span>
+            <span class="ol-tag">适配后被改判正确的 12 个图块</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hl-ch" hidden aria-hidden="true" id="hl-bio" role="tabpanel" aria-labelledby="hl-tab-bio">
+      <div class="hl-story">
+        <h2 class="hl-h"><span><i>换一批样本，</i></span><span><i>测量方法还靠得住吗？</i></span></h2>
+        <p class="hl-lead">团队提出用 Li 阈值替代 Otsu，并扣除局部背景。在本地用 ImageJ 验证。</p>
+        <p class="hl-metric">5 张独立图像合并统计的细胞核 F1</p>
+        <div class="hl-number" aria-label="F1 从 0.798 提升到 0.900，加 10.2 个百分点">
+          <span class="hl-from">0.798</span><svg class="hl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+          <span class="hl-to" data-from="0.798" data-to="0.900" data-dec="3">0.900</span>
+          <span class="hl-delta">+10.2 pp</span>
+        </div>
+        <div class="hl-wipe-stats"></div>
+        <p class="hl-bound">这次跨批次验证的合并 F1 从 0.7981 升到 0.9002。在 20630 开发集上，同一候选的 F1 比 v1 低 3.2 个百分点。</p>
+      </div>
+      <div class="hl-visual">
+        <div class="hl-stage-wrap hl-wipe-wrap">
+          <div class="hl-wipe" tabindex="0" role="slider" aria-label="v1 与候选方法对比分割线" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <img width="696" height="488" class="hl-w-base" alt="v1 Otsu 阈值的检测轮廓" draggable="false">
+            <img width="696" height="488" class="hl-w-over" alt="候选 Li 阈值加背景扣除的检测轮廓" draggable="false">
+            <span class="hl-w-tag l">v1</span><span class="hl-w-tag r">改进后</span>
+            <div class="hl-w-line"><div class="hl-w-knob"><svg viewBox="0 0 28 18" aria-hidden="true"><path d="m9 3-6 6 6 6M19 3l6 6-6 6"/></svg></div></div>
+          </div>
+          <div class="hl-dock"><div class="hl-wipe-tabs" role="group" aria-label="选择样例图">
+            <button type="button" data-sample="0" aria-pressed="true">F22_s6 · v1 全部漏检</button>
+            <button type="button" data-sample="1" aria-pressed="false">E05_s2 · 亮划痕伪影</button>
+          </div></div>
+        </div>
+      </div>
+    </section>
+    <section class="hl-ch" hidden aria-hidden="true" id="hl-ol" role="tabpanel" aria-labelledby="hl-tab-ol">
+      <div class="hl-story">
+        <h2 class="hl-h"><span><i>每一个细胞核，</i></span><span><i>都对照人工标注。</i></span></h2>
+        <p class="hl-lead">在独立的历史调参实验中，逐个核对 ImageJ 轮廓与 BBBC039 的人工标注。</p>
+        <p class="hl-metric">本图 F1</p>
+        <div class="ol-hero"><b id="ol-f1">0.000</b><span id="ol-f1-tag">v1</span></div>
+        <div class="ol-stats" id="ol-stats"></div>
+        <p class="hl-bound">此处的 v2 只将高斯平滑 σ 从 1.0 调到 1.5 px。留出图像上 F1 从 0.9315 升到 0.9363，误检从 16 个减到 13 个。</p>
+      </div>
+      <div class="hl-visual">
+        <div class="hl-stage-wrap ol-wrap">
+          <div class="ol-stage"><img alt="BBBC039 细胞核原图（显示已做对比度拉伸）" draggable="false"><svg class="ol-svg" aria-hidden="true"></svg></div>
+          <div class="hl-dock">
+            <div class="hl-wipe-tabs ol-modes" role="group" aria-label="查看方式">
+              <button type="button" data-mode="ref1" aria-pressed="true">v1 核对</button>
+              <button type="button" data-mode="ref2" aria-pressed="false">v2 核对</button>
+              <button type="button" data-mode="diff" aria-pressed="false">改动</button>
+            </div>
+            <div class="hl-wipe-tabs ol-imgs" role="group" aria-label="样图">
+              <button type="button" data-img="0" aria-pressed="true">图 1</button>
+              <button type="button" data-img="1" aria-pressed="false">图 2</button>
+              <button type="button" data-img="2" aria-pressed="false">图 3</button>
+            </div>
+          </div>
+        </div>
+      </div></section>
+  </div></div>
+</main>
+<footer id="sources" class="public-sources">
+  <h2>数据与署名</h2>
+  <p>金相图像节选自 Bachmann 等（2026）的数据集，并以拼图展示。<a href="https://zenodo.org/records/19851246">Zenodo 数据记录</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  <p>细胞图像与人工标注来自 Caicedo 等的 BBBC039v1（Broad Bioimage Benchmark Collection），按 CC0 提供。展示用分割轮廓由本地 ImageJ 生成。<a href="https://bbbc.broadinstitute.org/BBBC039">BBBC039 数据与文献</a></p>
+</footer>
+</body>
+</html>
